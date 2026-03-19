@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+
+<title>Øl Katalog</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+<header class="top-header">
+    <div class="header-content">
+        <span class="beer-icon">🍺</span>
+        <h1>Øl Katalog</h1>
+    </div>
+</header>
+
+<div id="app">
+
+    <!-- Beer Cards -->
+    <div class="beer-container" v-if="beers.length">
+        <div class="beer-card">
+            <h2>{{ beers[currentIndex].brand }}</h2>
+
+            <p class="volume">
+                {{ beers[currentIndex].volume }} ml
+            </p>
+            
+            <img
+                :src="beers[currentIndex].imageUrl"
+                class="beer-image"
+            >
+                    <button class="nav-btn" @click="startEdit(beers[currentIndex])">✏️</button>
+                    <button class="nav-btn" @click="deleteBeer(beers[currentIndex].id)">🗑️</button>
+        </div>
+
+       
+
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" @click="prevBeer">❮</button>
+        <button class="nav-btn" @click="nextBeer">❯</button>
+        <button class="nav-btn" @click="adding = true">➕</button>
+    </div>
+    
+    <!-- Edit Form -->
+    <div v-if="editing" class="edit-form">
+
+        <h3>Rediger øl</h3>
+
+        <input v-model="editBeer.brand" placeholder="Brand">
+
+        <input v-model.number="editBeer.volume" placeholder="Volume">
+
+        <input v-model="editBeer.imageUrl" placeholder="Image URL">
+
+            <div class="edit-buttons">
+
+            <button @click="saveEdit">
+            Gem
+            </button>
+
+            <button @click="cancelEdit">
+            Annuller
+            </button>
+
+            </div>
+
+        </div>
+
+    
+    <!-- New Beer Form -->
+    <div v-if="adding" class="edit-form">
+        <h3>Tilføj ny øl</h3>
+
+        <input v-model="newBeer.brand" placeholder="Brand">
+
+        <input v-model.number="newBeer.volume" placeholder="Volume">
+
+        <input v-model="newBeer.imageUrl" placeholder="Image URL">
+
+    <button @click="addBeer">
+    Tilføj øl
+    </button>
+
+    </div>
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
